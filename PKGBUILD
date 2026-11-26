@@ -14,9 +14,9 @@
 
 _target=aarch64-linux-gnu
 pkgname=$_target-gcc-neutrino
-_commit=0b14ed160a686fa92c273cede57d23847456a532
+_commit=098bd8e5a636f501dcc3cbb238f6561bb8dcb4c2
 _basever=17.0.0
-_datestamp=20261125
+_datestamp=20261126
 pkgver=$_basever.r$_datestamp.g${_commit:0:9}
 pkgrel=1
 pkgdesc='The GNU Compiler Collection - cross compiler for ARM64 target (Neutrino GCC)'
@@ -29,7 +29,7 @@ provides=("$_target-gcc=$_basever")
 conflicts=($_target-gcc)
 options=(!emptydirs !strip staticlibs !lto)
 source=(gcc-neutrino-${_commit:0:9}.tar.zst)
-sha256sums=('913ba40eccd95326b74cdbcbdfc8b498e2ef1fddb68b0d2ca348532b085bd2dd')
+sha256sums=('3c5736250d224f88c9117db870e336340e42c5288479f1384c8f12d7e15e2595')
 
 _basedir=gcc-neutrino-${_commit:0:9}
 _hostcc=$HOME/toolchains/gcc-17-host

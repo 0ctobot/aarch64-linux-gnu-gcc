@@ -1,6 +1,6 @@
 pkgbase = aarch64-linux-gnu-gcc-neutrino
 	pkgdesc = The GNU Compiler Collection - cross compiler for ARM64 target (Neutrino GCC)
-	pkgver = 17.0.0.r20261208.ge029fee15
+	pkgver = 17.0.0.r20261216.g1ec968f5d
 	pkgrel = 1
 	url = https://github.com/0ctobot/gcc
 	arch = x86_64
@@ -21,7 +21,7 @@ pkgbase = aarch64-linux-gnu-gcc-neutrino
 	options = !strip
 	options = staticlibs
 	options = !lto
-	source = gcc-neutrino-e029fee15.tar.zst
-	sha256sums = 4e96b292e18ffd370fa9822db68112b2fc03f356ebd33ef4448e0cc59deee0bf
+	source = gcc-neutrino-1ec968f5d.tar.zst
+	sha256sums = 1189fa93364eff897b87e88076750aa4462aa954606ed12fa2b49dd75e281783
 
 pkgname = aarch64-linux-gnu-gcc-neutrino

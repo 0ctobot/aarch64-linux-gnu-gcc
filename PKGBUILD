@@ -14,7 +14,7 @@
 
 _target=aarch64-linux-gnu
 pkgname=$_target-gcc-neutrino
-_commit=f4d1658ea03cc09e720d5deb127bf7c801c94b31
+_commit=bc4687a21a55893fcd3aaaae6c2280d6a0d303b0
 _basever=17.0.0
 _datestamp=20261221
 pkgver=$_basever.r$_datestamp.g${_commit:0:9}
@@ -29,7 +29,7 @@ provides=("$_target-gcc=$_basever")
 conflicts=($_target-gcc)
 options=(!emptydirs !strip staticlibs !lto)
 source=(gcc-neutrino-${_commit:0:9}.tar.zst)
-sha256sums=('ee7231771baa19c789562d771eb70bc0cd14545332ffb4a7ec42375ee623dbb1')
+sha256sums=('2dd8e2c8a98692079ef835f4cbebbcae49af9c0d979b099e6d719355267e4349')
 
 _basedir=gcc-neutrino-${_commit:0:9}
 _hostcc=$HOME/neutrino/toolchain/gcc-17-host

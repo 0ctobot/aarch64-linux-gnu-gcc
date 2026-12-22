@@ -5,7 +5,7 @@
 # Neutrino GCC: GCC trunk plus Sultan Alsawaf's simple_gcc fixes and our own,
 # from https://github.com/0ctobot/gcc (branch neutrino/gcc-17). The source is a
 # git archive of $_commit; make it with:
-#   git -C ~/toolchains/src/gcc archive --format=tar \
+#   git -C ~/neutrino/toolchain/src/gcc archive --format=tar \
 #     --prefix=gcc-neutrino-${_commit:0:9}/ $_commit | zstd -T4 -10 \
 #     -o gcc-neutrino-${_commit:0:9}.tar.zst
 # The host tools are built by the bootstrapped Neutrino GCC host compiler in
@@ -14,9 +14,9 @@
 
 _target=aarch64-linux-gnu
 pkgname=$_target-gcc-neutrino
-_commit=1ec968f5d147d05f6a5a8d877f21398a798fead8
+_commit=f4d1658ea03cc09e720d5deb127bf7c801c94b31
 _basever=17.0.0
-_datestamp=20261216
+_datestamp=20261221
 pkgver=$_basever.r$_datestamp.g${_commit:0:9}
 pkgrel=1
 pkgdesc='The GNU Compiler Collection - cross compiler for ARM64 target (Neutrino GCC)'
@@ -29,15 +29,15 @@ provides=("$_target-gcc=$_basever")
 conflicts=($_target-gcc)
 options=(!emptydirs !strip staticlibs !lto)
 source=(gcc-neutrino-${_commit:0:9}.tar.zst)
-sha256sums=('1189fa93364eff897b87e88076750aa4462aa954606ed12fa2b49dd75e281783')
+sha256sums=('ee7231771baa19c789562d771eb70bc0cd14545332ffb4a7ec42375ee623dbb1')
 
 _basedir=gcc-neutrino-${_commit:0:9}
-_hostcc=$HOME/toolchains/gcc-17-host
-# Optional PGO profile for this exact commit: ~/toolchains/pkg-pgo.sh builds
+_hostcc=$HOME/neutrino/toolchain/gcc-17-host
+# Optional PGO profile for this exact commit: ~/neutrino/toolchain/pkg-pgo.sh builds
 # this package with NEUTRINO_PGO=train (instrumented), trains it with a kernel
 # build and keeps the profile here, so it matches this build's own flags,
 # options and source paths
-_pgo=$HOME/toolchains/pgo/${_commit:0:9}-pkg
+_pgo=$HOME/neutrino/toolchain/pgo/${_commit:0:9}-pkg
 
 prepare() {
   cd $_basedir
@@ -71,7 +71,7 @@ build() {
 
   # Probe and build the target libraries with the binutils trunk that the
   # aarch64-linux-gnu-binutils-trunk package installs
-  export PATH="$HOME/toolchains/binutils-trunk/bin:$PATH"
+  export PATH="$HOME/neutrino/toolchain/binutils-trunk/bin:$PATH"
   $_target-as --version | head -1 | grep -q 'Binutils trunk' ||
     { echo "binutils trunk not found"; return 1; }
 
@@ -143,7 +143,7 @@ package() {
   make DESTDIR="$pkgdir" install-gcc install-target-{libgcc,libstdc++-v3,libgomp,libgfortran,libquadmath,libatomic}
 
   # strip target binaries
-  export PATH="$HOME/toolchains/binutils-trunk/bin:$PATH"
+  export PATH="$HOME/neutrino/toolchain/binutils-trunk/bin:$PATH"
   find "$pkgdir"/usr/lib/gcc/$_target/ "$pkgdir"/usr/$_target/lib \
        -type f -and \( -name \*.a -or -name \*.o \) \
        -exec $_target-objcopy -R .comment -R .note -R .debug_info -R .debug_aranges \
